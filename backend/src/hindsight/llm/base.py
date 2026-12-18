@@ -37,6 +37,7 @@ class Message:
     text: str | None = None
     tool_uses: list[ToolUse] = field(default_factory=list)
     tool_results: list[ToolResult] = field(default_factory=list)
+    reasoning_content: str | None = field(default=None, repr=False)
 
 
 def merge_user_turns(messages: list[Message]) -> list[Message]:
@@ -60,6 +61,7 @@ class Turn:
     text: str = ""
     tool_uses: list[ToolUse] = field(default_factory=list)
     truncated: bool = False
+    reasoning_content: str | None = field(default=None, repr=False)
 
 
 class LLMProvider(Protocol):

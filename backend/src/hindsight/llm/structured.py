@@ -29,14 +29,27 @@ def complete_structured[T: BaseModel](system: str, prompt: str, model_cls: type[
         turn = llm.converse(system, messages, [tool])
         use = next((u for u in turn.tool_uses if u.name == tool.name), None)
         if use is None:
-            messages.append(Message(role="assistant", text=turn.text or "(no content)"))
+            messages.append(
+                Message(
+                    role="assistant",
+                    reasoning_content=turn.reasoning_content,
+                    text=turn.text or "(no content)",
+                )
+            )
             messages.append(Message(role="user", text=CALL_REQUEST.format(tool=tool.name)))
             continue
         try:
             return model_cls.model_validate(use.args)
         except ValidationError as exc:
             log.warning("Invalid structured output: %s", exc)
-            messages.append(Message(role="assistant", text=turn.text or None, tool_uses=[use]))
+            messages.append(
+                Message(
+                    role="assistant",
+                    reasoning_content=turn.reasoning_content,
+                    text=turn.text or None,
+                    tool_uses=[use],
+                )
+            )
             messages.append(
                 Message(
                     role="user",
@@ -49,4 +62,6 @@ def complete_structured[T: BaseModel](system: str, prompt: str, model_cls: type[
                     ],
                 )
             )
-    raise RuntimeError(f"LLM failed to produce valid {model_cls.__name__} after {MAX_ATTEMPTS} attempts")
+    raise RuntimeError(
+        f"LLM failed to produce valid {model_cls.__name__} after {MAX_ATTEMPTS} attempts"
+    )

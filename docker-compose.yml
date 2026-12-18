@@ -12,6 +12,10 @@ services:
       - LLM_PROVIDER
       - GEMINI_API_KEY
       - ANTHROPIC_API_KEY
+      - DEEPSEEK_API_KEY
+      - DEEPSEEK_MODEL
+      - DEEPSEEK_THINKING
+      - DEEPSEEK_REASONING_EFFORT
     extra_hosts:
       - "host.docker.internal:host-gateway"
   frontend:

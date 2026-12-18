@@ -1,3 +1,6 @@
+from typing import Literal
+
+from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -14,6 +17,10 @@ class Settings(BaseSettings):
     gemini_model: str = "gemini-flash-latest"
     anthropic_api_key: str = ""
     anthropic_model: str = "claude-sonnet-4-5-20250929"
+    deepseek_api_key: SecretStr = SecretStr("")
+    deepseek_model: str = "deepseek-flash"
+    deepseek_thinking: Literal["enabled", "disabled"] = "enabled"
+    deepseek_reasoning_effort: Literal["low", "high", "max"] = "high"
     aws_region: str = "us-east-1"
     aws_access_key_id: str = ""
     aws_secret_access_key: str = ""

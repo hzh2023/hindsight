@@ -8,11 +8,15 @@
 | `DATAHUB_GMS_TOKEN` | empty | PAT; empty works with the quickstart (auth disabled) |
 | `DATAHUB_MCP_URL` | empty | Streamable-HTTP MCP endpoint (DataHub Cloud); empty spawns a local stdio server |
 | `DATAHUB_MCP_COMMAND` | `uvx mcp-server-datahub` | Command for the stdio MCP server |
-| `LLM_PROVIDER` | `gemini` | `gemini` \| `anthropic` \| `bedrock` |
+| `LLM_PROVIDER` | `gemini` | `gemini` \| `anthropic` \| `bedrock` \| `deepseek` |
 | `GEMINI_API_KEY` | empty | Required when `LLM_PROVIDER=gemini` |
 | `GEMINI_MODEL` | `gemini-flash-latest` | |
 | `ANTHROPIC_API_KEY` | empty | Required when `LLM_PROVIDER=anthropic` |
 | `ANTHROPIC_MODEL` | `claude-sonnet-4-5-20250929` | |
+| `DEEPSEEK_API_KEY` | empty | Required when `LLM_PROVIDER=deepseek` |
+| `DEEPSEEK_MODEL` | `deepseek-flash` | Model for chat completions and tool calling |
+| `DEEPSEEK_THINKING` | `enabled` | Set to `disabled` to reproduce the earlier non-thinking configuration |
+| `DEEPSEEK_REASONING_EFFORT` | `high` | `low`, `high` or `max` when thinking is enabled |
 | `AWS_REGION` | `us-east-1` | Bedrock only; credentials come from the usual `AWS_*` variables |
 | `BEDROCK_MODEL_ID` | `us.anthropic.claude-sonnet-4-5-20250929-v1:0` | |
 | `MAX_TOKENS` | `16384` | Per-response cap. Lowering it truncates `submit_*` payloads mid-JSON — see [notes from the build](notes-from-the-build.md) |
@@ -23,6 +27,12 @@
 | `CORS_ORIGINS` | `http://localhost:5173` | Comma-separated origins allowed by the API |
 
 Defaults live in `backend/src/hindsight/config.py`; `.env.example` mirrors them.
+
+To use DeepSeek, set `LLM_PROVIDER=deepseek` and supply `DEEPSEEK_API_KEY` through
+your environment's secret settings or an untracked local `backend/.env`. The provider
+uses [DeepSeek thinking mode](https://api-docs.deepseek.com/guides/thinking_mode/)
+by default. It replays reasoning within each tool conversation in memory and
+keeps it out of investigation reports. Reasoning tokens count toward `MAX_TOKENS`.
 
 ## Repo layout
 
@@ -37,7 +47,7 @@ backend/src/hindsight/
 │   ├── mcp_client.py       # MCP session (stdio or HTTP), read/write tool split via annotations
 │   ├── graphql_fallback.py # GMS GraphQL: mutation fallback, and the channel `verify` reads through
 │   └── lineage.py          # deterministic blast-radius scoring
-├── llm/                    # provider-agnostic: gemini / anthropic / bedrock + structured output
+├── llm/                    # gemini / anthropic / bedrock / deepseek + structured output
 ├── memory/postmortem.py    # postmortem markdown rendering
 ├── safety/                 # dry-run rendering, JSONL audit log, verify.py
 ├── api/                    # FastAPI + SSE

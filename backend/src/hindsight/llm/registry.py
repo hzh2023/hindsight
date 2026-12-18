@@ -18,4 +18,8 @@ def get_llm() -> LLMProvider:
         from hindsight.llm.bedrock_provider import BedrockClaudeProvider
 
         return BedrockClaudeProvider()
+    if settings.llm_provider == "deepseek":
+        from hindsight.llm.deepseek_provider import DeepSeekProvider
+
+        return DeepSeekProvider()
     raise ValueError(f"Unknown LLM_PROVIDER: {settings.llm_provider}")

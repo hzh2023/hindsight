@@ -78,18 +78,25 @@ async def run_phase_agent(
         if turn.truncated:
             log.warning("Provider truncated turn at max_tokens=%s", settings.max_tokens)
         if not turn.tool_uses:
-            messages.append(Message(role="assistant", text=turn.text or NO_CONTENT))
             messages.append(
-                Message(role="user", text=SUBMIT_REQUEST.format(submit=submit_name))
-            )
-            if turn_index == settings.phase_max_turns - 2:
-                messages.append(
-                    Message(role="user", text=LAST_CHANCE.format(submit=submit_name))
+                Message(
+                    role="assistant",
+                    reasoning_content=turn.reasoning_content,
+                    text=turn.text or NO_CONTENT,
                 )
+            )
+            messages.append(Message(role="user", text=SUBMIT_REQUEST.format(submit=submit_name)))
+            if turn_index == settings.phase_max_turns - 2:
+                messages.append(Message(role="user", text=LAST_CHANCE.format(submit=submit_name)))
             continue
 
         messages.append(
-            Message(role="assistant", text=turn.text or None, tool_uses=turn.tool_uses)
+            Message(
+                role="assistant",
+                reasoning_content=turn.reasoning_content,
+                text=turn.text or None,
+                tool_uses=turn.tool_uses,
+            )
         )
         results: list[ToolResult] = []
         has_other = any(u.name != submit_name for u in turn.tool_uses)

@@ -280,6 +280,10 @@ Every number above comes from a file in this repository.
 - **`set_domains` has never fired.** Implemented, but the prompt forbids inventing a domain URN and no run retrieved one — the domain URNs in this catalog are UUIDs.
 - **Nothing has run against a second catalog.** One warehouse, one datapack.
 
+## Benchmark results
+
+[December 2026 results](docs/benchmarks/2026-12/README.md) compare the original Gemini recordings, Hindsight with DeepSeek Flash thinking off and on, two official DeepSeek Harness releases, and a custom tool loop. The benchmark includes 24 scored runs and a separate ownership check.
+
 ## Tests
 
 ```bash

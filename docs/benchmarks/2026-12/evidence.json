@@ -1,0 +1,995 @@
+{
+  "versions": {
+    "now": "0.3.0-rc.4",
+    "sep": "0.2.0-rc.2"
+  },
+  "model": "deepseek-flash",
+  "effort": "high",
+  "owner_check": [
+    [
+      "组别",
+      "开始时目标组已存在",
+      "本场添加目标组调用",
+      "结束时目标组已存在",
+      "资产命中",
+      "读次数",
+      "写次数",
+      "核验",
+      "耗时（秒）",
+      "请求数",
+      "输入 token",
+      "输出 token",
+      "思考 token"
+    ],
+    [
+      "当前版连续跑",
+      1,
+      0,
+      1,
+      1,
+      32,
+      4,
+      "7/7",
+      134.2,
+      14,
+      1551173,
+      25813,
+      15411
+    ],
+    [
+      "9 月版连续跑",
+      0,
+      1,
+      1,
+      1,
+      32,
+      5,
+      "9/9",
+      121.3,
+      14,
+      1008623,
+      23091,
+      13948
+    ],
+    [
+      "当前版独立复测",
+      0,
+      1,
+      1,
+      1,
+      41,
+      4,
+      "5/5",
+      150.0,
+      18,
+      2039075,
+      30407,
+      20243
+    ]
+  ],
+  "extra_run": {
+    "case": "03-orphaned-asset",
+    "status": "done",
+    "asset": "urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.analytics.order_history,PROD)",
+    "expected_asset": "urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.analytics.order_history,PROD)",
+    "asset_match": true,
+    "read_calls": 41,
+    "write_calls": 4,
+    "metadata_writes": 3,
+    "tool_errors": 1,
+    "turns": 18,
+    "elapsed_seconds": 150.0,
+    "impacted": 0,
+    "owners_to_notify": 1,
+    "prior_postmortems_retrieved": [
+      "urn:li:document:shared-e71ceefd-8fb1-4c28-8395-957d735ced80",
+      "urn:li:document:shared-4ca9cdfb-6b6a-44cc-a5bc-33069284358d",
+      "urn:li:document:shared-bacd6178-0d93-482a-ac2c-b4ce1e1681ab",
+      "urn:li:document:shared-03730fca-cbd5-42c5-8366-1072cd9090ed"
+    ],
+    "recalled_cold": null,
+    "postmortem": "urn:li:document:shared-fbf0bd2f-cf80-409f-a3e0-25d917fe6665",
+    "verified": "5/5",
+    "top_cause": "upstream_incident",
+    "top_finding": "The dbt job building order_history failed silently or did not complete (e.g., warehouse credential/authentication failure), repeating the 2026-04-18 incident on this exact asset.",
+    "expected_owner_assigned": true
+  },
+  "sep": {
+    "model": "deepseek-flash",
+    "cold_reference": "urn:li:document:shared-1f6e878d-8594-4ea6-9a2c-8a698fce67c9",
+    "runs": [
+      {
+        "case": "02-cold-vs-warm-cold",
+        "status": "done",
+        "asset": "urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.order_entry.orders,PROD)",
+        "expected_asset": "urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.order_entry.orders,PROD)",
+        "asset_match": true,
+        "read_calls": 38,
+        "write_calls": 6,
+        "metadata_writes": 5,
+        "tool_errors": 0,
+        "turns": 15,
+        "elapsed_seconds": 156.6,
+        "impacted": 37,
+        "owners_to_notify": 13,
+        "prior_postmortems_retrieved": [],
+        "recalled_cold": null,
+        "postmortem": "urn:li:document:shared-1f6e878d-8594-4ea6-9a2c-8a698fce67c9",
+        "verified": "7/7",
+        "top_cause": "data_source_issue",
+        "top_finding": "Upstream PostgreSQL source/CDC feed issue: application or CDC writes NULL customer_id into order_entry.orders starting around 03:00 UTC, propagating through S3/Snowflake.",
+        "expected_owner_assigned": null,
+        "usage_totals": {
+          "requests": 15,
+          "input_with_cache": 1502991,
+          "output": 32696,
+          "reasoning": 19259
+        },
+        "verification": [
+          [
+            true,
+            "postmortem urn:li:document:shared-1f6e878d-8594-4ea6-9a2c-8a698fce67c9 cites the resolved asset"
+          ],
+          [
+            true,
+            "incident banner on urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.order_entry.orders,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:b2fd91.PII_Data on urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.order_entry.orders,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:b2fd91.PII_Data on urn:li:dataset:(urn:li:dataPlatform:postgres,b2fd91.order_entry_db.order_entry.orders,PROD)"
+          ],
+          [
+            true,
+            "owner urn:li:corpGroup:b2fd91.ORG_DATA_PLATFORM on urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.order_entry.orders,PROD)"
+          ],
+          [
+            true,
+            "owner urn:li:corpuser:b2fd91.EMP006 on urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.order_entry.orders,PROD)"
+          ],
+          [
+            true,
+            "owner urn:li:corpuser:b2fd91.patrick1@example.com on urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.order_entry.orders,PROD)"
+          ]
+        ],
+        "ranked_causes": [
+          "data_source_issue",
+          "schema_drift_upstream",
+          "query_change",
+          "historical_precedent"
+        ],
+        "tool_counts": {
+          "search": 12,
+          "search_documents": 2,
+          "get_entities": 4,
+          "get_lineage": 10,
+          "grep_documents": 4,
+          "get_dataset_queries": 4,
+          "get_lineage_paths_between": 2,
+          "save_document": 1,
+          "update_description": 1,
+          "add_tags": 1,
+          "add_owners": 3
+        }
+      },
+      {
+        "case": "02-cold-vs-warm-warm",
+        "status": "done",
+        "asset": "urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.order_entry.orders,PROD)",
+        "expected_asset": "urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.order_entry.orders,PROD)",
+        "asset_match": true,
+        "read_calls": 22,
+        "write_calls": 6,
+        "metadata_writes": 5,
+        "tool_errors": 0,
+        "turns": 13,
+        "elapsed_seconds": 119.8,
+        "impacted": 37,
+        "owners_to_notify": 7,
+        "prior_postmortems_retrieved": [
+          "urn:li:document:shared-1f6e878d-8594-4ea6-9a2c-8a698fce67c9"
+        ],
+        "recalled_cold": true,
+        "postmortem": "urn:li:document:shared-4d0671ed-e737-49b5-b6c5-5aec53a570e0",
+        "verified": "12/12",
+        "top_cause": "data_source_issue",
+        "top_finding": "Upstream PostgreSQL source/application issue or CDC/S3 ingestion defect produced NULL customer_id values in orders, with abrupt recurrence at 03:00 UTC; PostgreSQL schema permits NULL customer_id and there is no transformation query on the orders path.",
+        "expected_owner_assigned": null,
+        "usage_totals": {
+          "requests": 13,
+          "input_with_cache": 1209814,
+          "output": 25260,
+          "reasoning": 12544
+        },
+        "verification": [
+          [
+            true,
+            "postmortem urn:li:document:shared-4d0671ed-e737-49b5-b6c5-5aec53a570e0 cites the resolved asset"
+          ],
+          [
+            true,
+            "incident banner on urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.order_entry.orders,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:incident on urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.order_entry.orders,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:data-quality on urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.order_entry.orders,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:b2fd91.PII_Data on urn:li:dataset:(urn:li:dataPlatform:dbt,b2fd91.order_entry_db.order_entry.orders,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:b2fd91.PII_Data on urn:li:dataset:(urn:li:dataPlatform:s3,b2fd91.demo-data-bucket/order_entry/orders,PROD)"
+          ],
+          [
+            true,
+            "owner urn:li:corpGroup:b2fd91.ORG_DATA_PLATFORM on urn:li:dataset:(urn:li:dataPlatform:postgres,b2fd91.order_entry_db.order_entry.orders,PROD)"
+          ],
+          [
+            true,
+            "owner urn:li:corpGroup:b2fd91.ORG_DATA_PLATFORM on urn:li:dataset:(urn:li:dataPlatform:s3,b2fd91.demo-data-bucket/order_entry/orders,PROD)"
+          ],
+          [
+            true,
+            "owner urn:li:corpGroup:b2fd91.ORG_DATA_PLATFORM on urn:li:dataJob:(urn:li:dataFlow:(spark,b2fd91.import_table_orders_to_snowflake,b2fd91.default),b2fd91.import_table_orders_to_snowflake)"
+          ],
+          [
+            true,
+            "owner urn:li:corpuser:b2fd91.EMP006 on urn:li:dataset:(urn:li:dataPlatform:postgres,b2fd91.order_entry_db.order_entry.orders,PROD)"
+          ],
+          [
+            true,
+            "owner urn:li:corpuser:b2fd91.EMP006 on urn:li:dataset:(urn:li:dataPlatform:s3,b2fd91.demo-data-bucket/order_entry/orders,PROD)"
+          ],
+          [
+            true,
+            "owner urn:li:corpuser:b2fd91.EMP006 on urn:li:dataJob:(urn:li:dataFlow:(spark,b2fd91.import_table_orders_to_snowflake,b2fd91.default),b2fd91.import_table_orders_to_snowflake)"
+          ]
+        ],
+        "ranked_causes": [
+          "data_source_issue",
+          "schema_drift_upstream",
+          "historical_precedent",
+          "query_change",
+          "unknown"
+        ],
+        "tool_counts": {
+          "search": 4,
+          "search_documents": 3,
+          "get_entities": 7,
+          "grep_documents": 4,
+          "get_lineage": 2,
+          "get_dataset_queries": 2,
+          "save_document": 1,
+          "update_description": 1,
+          "add_tags": 2,
+          "add_owners": 2
+        }
+      },
+      {
+        "case": "01-schema-drift",
+        "status": "done",
+        "asset": "urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.order_entry.orders,PROD)",
+        "expected_asset": "urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.order_entry.orders,PROD)",
+        "asset_match": true,
+        "read_calls": 22,
+        "write_calls": 4,
+        "metadata_writes": 3,
+        "tool_errors": 0,
+        "turns": 13,
+        "elapsed_seconds": 93.1,
+        "impacted": 37,
+        "owners_to_notify": 8,
+        "prior_postmortems_retrieved": [
+          "urn:li:document:shared-1f6e878d-8594-4ea6-9a2c-8a698fce67c9",
+          "urn:li:document:shared-4d0671ed-e737-49b5-b6c5-5aec53a570e0",
+          "urn:li:document:shared-95ebd739-e8c1-4632-9705-9193578bc68b",
+          "urn:li:document:shared-be05c21e-5cf7-4393-9c5b-24c2facbb3ba",
+          "urn:li:document:shared-da8df40d-dbba-4dc2-a4a8-5bf3bced4f60",
+          "urn:li:document:shared-50cc299b-6e13-4c20-8248-d0f0a8650746",
+          "urn:li:document:shared-0a03b5a2-451c-4974-819e-4ead6f513c17",
+          "urn:li:document:shared-45659591-256a-4ff3-bed9-3b6e44835b1e"
+        ],
+        "recalled_cold": null,
+        "postmortem": "urn:li:document:shared-c2cdf091-4075-4e1d-a662-d2843ad872ea",
+        "verified": "8/8",
+        "top_cause": "data_source_issue",
+        "top_finding": "Upstream PostgreSQL source/CDC or 03:00 UTC batch ingestion defect introduced or propagated NULL customer_id into orders (rank 1).",
+        "expected_owner_assigned": null,
+        "usage_totals": {
+          "requests": 13,
+          "input_with_cache": 959135,
+          "output": 20665,
+          "reasoning": 8132
+        },
+        "verification": [
+          [
+            true,
+            "postmortem urn:li:document:shared-c2cdf091-4075-4e1d-a662-d2843ad872ea cites the resolved asset"
+          ],
+          [
+            true,
+            "incident banner on urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.order_entry.orders,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:incident on urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.order_entry.orders,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:data-quality on urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.order_entry.orders,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:b2fd91.PII_Data on urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.order_entry.orders,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:b2fd91.PII_Data on urn:li:dataset:(urn:li:dataPlatform:dbt,b2fd91.order_entry_db.order_entry.orders,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:b2fd91.PII_Data on urn:li:dataset:(urn:li:dataPlatform:postgres,b2fd91.order_entry_db.order_entry.orders,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:b2fd91.PII_Data on urn:li:dataset:(urn:li:dataPlatform:s3,b2fd91.demo-data-bucket/order_entry/orders,PROD)"
+          ]
+        ],
+        "ranked_causes": [
+          "data_source_issue",
+          "schema_drift_upstream",
+          "schema_drift_upstream",
+          "query_change",
+          "unknown"
+        ],
+        "tool_counts": {
+          "search": 4,
+          "get_entities": 3,
+          "grep_documents": 7,
+          "get_lineage": 3,
+          "search_documents": 3,
+          "get_dataset_queries": 2,
+          "save_document": 1,
+          "update_description": 1,
+          "add_tags": 2
+        }
+      },
+      {
+        "case": "03-orphaned-asset",
+        "status": "done",
+        "asset": "urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.analytics.order_history,PROD)",
+        "expected_asset": "urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.analytics.order_history,PROD)",
+        "asset_match": true,
+        "read_calls": 32,
+        "write_calls": 5,
+        "metadata_writes": 4,
+        "tool_errors": 0,
+        "turns": 14,
+        "elapsed_seconds": 121.3,
+        "impacted": 0,
+        "owners_to_notify": 1,
+        "prior_postmortems_retrieved": [
+          "urn:li:document:shared-50cc299b-6e13-4c20-8248-d0f0a8650746",
+          "urn:li:document:shared-95ebd739-e8c1-4632-9705-9193578bc68b"
+        ],
+        "recalled_cold": null,
+        "postmortem": "urn:li:document:shared-950582fa-9d5b-45c6-9972-c85480310735",
+        "verified": "9/9",
+        "top_cause": "upstream_incident",
+        "top_finding": "The dbt incremental build/model for order_history failed or was skipped (for example, a silent dbt job failure after warehouse credential rotation or a scheduler failure), so no new snapshot rows were written to the Snowflake table.",
+        "expected_owner_assigned": true,
+        "usage_totals": {
+          "requests": 14,
+          "input_with_cache": 1008623,
+          "output": 23091,
+          "reasoning": 13948
+        },
+        "verification": [
+          [
+            true,
+            "owner urn:li:corpGroup:b2fd91.ORG_DATA_PLATFORM on urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.analytics.order_history,PROD)"
+          ],
+          [
+            true,
+            "owner urn:li:corpGroup:b2fd91.ORG_DATA_PLATFORM on urn:li:dataset:(urn:li:dataPlatform:dbt,b2fd91.ORDER_ENTRY_DB.analytics.order_history,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:incident on urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.analytics.order_history,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:data-quality on urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.analytics.order_history,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:incident on urn:li:dataset:(urn:li:dataPlatform:dbt,b2fd91.ORDER_ENTRY_DB.analytics.order_history,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:data-quality on urn:li:dataset:(urn:li:dataPlatform:dbt,b2fd91.ORDER_ENTRY_DB.analytics.order_history,PROD)"
+          ],
+          [
+            true,
+            "postmortem urn:li:document:shared-950582fa-9d5b-45c6-9972-c85480310735 cites the resolved asset"
+          ],
+          [
+            true,
+            "incident banner on urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.analytics.order_history,PROD)"
+          ],
+          [
+            true,
+            "incident banner on urn:li:dataset:(urn:li:dataPlatform:dbt,b2fd91.ORDER_ENTRY_DB.analytics.order_history,PROD)"
+          ]
+        ],
+        "ranked_causes": [
+          "upstream_incident",
+          "data_source_issue",
+          "query_change",
+          "schema_drift_upstream"
+        ],
+        "tool_counts": {
+          "search": 8,
+          "get_entities": 8,
+          "get_lineage": 7,
+          "grep_documents": 3,
+          "search_documents": 2,
+          "get_dataset_queries": 2,
+          "get_lineage_paths_between": 1,
+          "list_schema_fields": 1,
+          "add_owners": 1,
+          "add_tags": 1,
+          "save_document": 1,
+          "update_description": 2
+        }
+      }
+    ]
+  },
+  "now": {
+    "model": "deepseek-flash",
+    "cold_reference": "urn:li:document:shared-72878292-47db-47f8-a66e-722617e23d30",
+    "runs": [
+      {
+        "case": "02-cold-vs-warm-cold",
+        "status": "done",
+        "asset": "urn:li:dataset:(urn:li:dataPlatform:postgres,b2fd91.order_entry_db.order_entry.orders,PROD)",
+        "expected_asset": "urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.order_entry.orders,PROD)",
+        "asset_match": false,
+        "read_calls": 38,
+        "write_calls": 11,
+        "metadata_writes": 10,
+        "tool_errors": 0,
+        "turns": 19,
+        "elapsed_seconds": 169.7,
+        "impacted": 39,
+        "owners_to_notify": 14,
+        "prior_postmortems_retrieved": [],
+        "recalled_cold": null,
+        "postmortem": "urn:li:document:shared-b86614b2-6ea4-4e3c-809c-9324a63851bb",
+        "verified": "14/14",
+        "top_cause": "data_source_issue",
+        "top_finding": "Upstream PostgreSQL source/data-ingest defect began writing NULL customer_id for orders at/after 03:00 UTC, propagating to S3/Snowflake/dbt/BI.",
+        "expected_owner_assigned": null,
+        "usage_totals": {
+          "requests": 19,
+          "input_with_cache": 2425975,
+          "output": 33613,
+          "reasoning": 19651
+        },
+        "verification": [
+          [
+            true,
+            "tag urn:li:tag:b2fd91.PII_Data on urn:li:dataset:(urn:li:dataPlatform:postgres,b2fd91.order_entry_db.order_entry.orders,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:b2fd91.PII_Data on urn:li:dataset:(urn:li:dataPlatform:postgres,b2fd91.order_entry_db.order_entry.orders,PROD)"
+          ],
+          [
+            true,
+            "owner urn:li:corpGroup:b2fd91.ORG_DATA_PLATFORM on urn:li:dataset:(urn:li:dataPlatform:postgres,b2fd91.order_entry_db.order_entry.orders,PROD)"
+          ],
+          [
+            true,
+            "owner urn:li:corpGroup:b2fd91.ORG_DATA_PLATFORM on urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.order_entry.orders,PROD)"
+          ],
+          [
+            true,
+            "owner urn:li:corpuser:b2fd91.EMP006 on urn:li:dataset:(urn:li:dataPlatform:postgres,b2fd91.order_entry_db.order_entry.orders,PROD)"
+          ],
+          [
+            true,
+            "owner urn:li:corpuser:b2fd91.EMP006 on urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.order_entry.orders,PROD)"
+          ],
+          [
+            true,
+            "incident banner on urn:li:dataset:(urn:li:dataPlatform:postgres,b2fd91.order_entry_db.order_entry.orders,PROD)"
+          ],
+          [
+            true,
+            "column description customer_id on urn:li:dataset:(urn:li:dataPlatform:postgres,b2fd91.order_entry_db.order_entry.orders,PROD)"
+          ],
+          [
+            true,
+            "incident banner on urn:li:dataset:(urn:li:dataPlatform:dbt,b2fd91.ORDER_ENTRY_DB.analytics.order_details,PROD)"
+          ],
+          [
+            true,
+            "incident banner on urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.order_entry.orders,PROD)"
+          ],
+          [
+            true,
+            "postmortem urn:li:document:shared-b86614b2-6ea4-4e3c-809c-9324a63851bb cites the resolved asset"
+          ],
+          [
+            true,
+            "incident banner on urn:li:dataset:(urn:li:dataPlatform:postgres,b2fd91.order_entry_db.order_entry.orders,PROD)"
+          ],
+          [
+            true,
+            "incident banner on urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.order_entry.orders,PROD)"
+          ],
+          [
+            true,
+            "incident banner on urn:li:dataset:(urn:li:dataPlatform:dbt,b2fd91.ORDER_ENTRY_DB.analytics.order_details,PROD)"
+          ]
+        ],
+        "ranked_causes": [
+          "data_source_issue",
+          "query_change",
+          "schema_drift_upstream",
+          "upstream_incident",
+          "historical_precedent"
+        ],
+        "tool_counts": {
+          "search": 11,
+          "search_documents": 6,
+          "get_entities": 7,
+          "get_lineage": 9,
+          "grep_documents": 2,
+          "get_dataset_queries": 3,
+          "add_tags": 1,
+          "add_owners": 2,
+          "update_description": 7,
+          "save_document": 1
+        }
+      },
+      {
+        "case": "02-cold-vs-warm-warm",
+        "status": "done",
+        "asset": "urn:li:dataset:(urn:li:dataPlatform:postgres,b2fd91.order_entry_db.order_entry.orders,PROD)",
+        "expected_asset": "urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.order_entry.orders,PROD)",
+        "asset_match": false,
+        "read_calls": 25,
+        "write_calls": 7,
+        "metadata_writes": 6,
+        "tool_errors": 1,
+        "turns": 14,
+        "elapsed_seconds": 123.8,
+        "impacted": 39,
+        "owners_to_notify": 14,
+        "prior_postmortems_retrieved": [
+          "urn:li:document:shared-72878292-47db-47f8-a66e-722617e23d30"
+        ],
+        "recalled_cold": true,
+        "postmortem": "urn:li:document:shared-72acc966-bf32-4c5a-a83e-96782c8dd6e9",
+        "verified": "15/15",
+        "top_cause": "historical_precedent",
+        "top_finding": "This incident is a recurrence of the 2026-12-18 NULL customer_id incident documented in the catalog, on the same asset/symptom/03:00 UTC timing, indicating the prior remediation did not durably resolve the root cause.",
+        "expected_owner_assigned": null,
+        "usage_totals": {
+          "requests": 14,
+          "input_with_cache": 1249065,
+          "output": 26880,
+          "reasoning": 12691
+        },
+        "verification": [
+          [
+            true,
+            "postmortem urn:li:document:shared-72acc966-bf32-4c5a-a83e-96782c8dd6e9 cites the resolved asset"
+          ],
+          [
+            true,
+            "incident banner on urn:li:dataset:(urn:li:dataPlatform:postgres,b2fd91.order_entry_db.order_entry.orders,PROD)"
+          ],
+          [
+            true,
+            "column description customer_id on urn:li:dataset:(urn:li:dataPlatform:postgres,b2fd91.order_entry_db.order_entry.orders,PROD)"
+          ],
+          [
+            true,
+            "incident banner on urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.order_entry.orders,PROD)"
+          ],
+          [
+            true,
+            "incident banner on urn:li:dataset:(urn:li:dataPlatform:dbt,b2fd91.ORDER_ENTRY_DB.analytics.order_details,PROD)"
+          ],
+          [
+            true,
+            "owner urn:li:corpGroup:b2fd91.ORG_DATA_PLATFORM on urn:li:dataset:(urn:li:dataPlatform:s3,b2fd91.demo-data-bucket/order_entry/orders,PROD)"
+          ],
+          [
+            true,
+            "owner urn:li:corpGroup:b2fd91.ORG_DATA_PLATFORM on urn:li:dataset:(urn:li:dataPlatform:dbt,b2fd91.ORDER_ENTRY_DB.analytics.order_history,PROD)"
+          ],
+          [
+            true,
+            "owner urn:li:corpGroup:b2fd91.ORG_DATA_PLATFORM on urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.analytics.order_history,PROD)"
+          ],
+          [
+            true,
+            "owner urn:li:corpGroup:b2fd91.ORG_DATA_PLATFORM on urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.analytics.order_details_replica,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:incident on urn:li:dataset:(urn:li:dataPlatform:postgres,b2fd91.order_entry_db.order_entry.orders,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:data-quality on urn:li:dataset:(urn:li:dataPlatform:postgres,b2fd91.order_entry_db.order_entry.orders,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:incident on urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.order_entry.orders,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:data-quality on urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.order_entry.orders,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:incident on urn:li:dataset:(urn:li:dataPlatform:dbt,b2fd91.ORDER_ENTRY_DB.analytics.order_details,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:data-quality on urn:li:dataset:(urn:li:dataPlatform:dbt,b2fd91.ORDER_ENTRY_DB.analytics.order_details,PROD)"
+          ]
+        ],
+        "ranked_causes": [
+          "historical_precedent",
+          "data_source_issue",
+          "query_change",
+          "schema_drift_upstream",
+          "upstream_incident"
+        ],
+        "tool_counts": {
+          "search": 4,
+          "search_documents": 4,
+          "get_entities": 7,
+          "get_lineage": 6,
+          "grep_documents": 2,
+          "get_dataset_queries": 2,
+          "save_document": 1,
+          "update_description": 4,
+          "add_owners": 1,
+          "add_tags": 1
+        }
+      },
+      {
+        "case": "01-schema-drift",
+        "status": "done",
+        "asset": "urn:li:dataset:(urn:li:dataPlatform:postgres,b2fd91.order_entry_db.order_entry.orders,PROD)",
+        "expected_asset": "urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.order_entry.orders,PROD)",
+        "asset_match": false,
+        "read_calls": 29,
+        "write_calls": 14,
+        "metadata_writes": 13,
+        "tool_errors": 0,
+        "turns": 20,
+        "elapsed_seconds": 142.7,
+        "impacted": 41,
+        "owners_to_notify": 14,
+        "prior_postmortems_retrieved": [
+          "urn:li:document:shared-72878292-47db-47f8-a66e-722617e23d30",
+          "urn:li:document:shared-25ed5779-b41c-4e15-b3ef-d272e73dd29f",
+          "urn:li:document:shared-0667e7ba-ed40-4f5b-94ae-9bfbcc975581",
+          "urn:li:document:shared-5cfca0d8-e03f-4010-8f69-ba061f6894f8"
+        ],
+        "recalled_cold": null,
+        "postmortem": "urn:li:document:shared-1e98b917-3726-4f3f-bc2c-b970cd40e4d9",
+        "verified": "46/46",
+        "top_cause": "data_source_issue",
+        "top_finding": "Recurring upstream source/application or CDC/Spark ingest defect is writing NULL customer_id into PostgreSQL order_entry_db.order_entry.orders since 03:00 UTC, matching the 2026-12-18 incident one day earlier; leading hypothesis.",
+        "expected_owner_assigned": null,
+        "usage_totals": {
+          "requests": 20,
+          "input_with_cache": 2121013,
+          "output": 32250,
+          "reasoning": 16296
+        },
+        "verification": [
+          [
+            true,
+            "tag urn:li:tag:b2fd91.PII_Data on urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.order_entry.orders,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:incident on urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.order_entry.orders,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:data-quality on urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.order_entry.orders,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:b2fd91.PII_Data on urn:li:dataset:(urn:li:dataPlatform:s3,b2fd91.demo-data-bucket/order_entry/orders,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:incident on urn:li:dataset:(urn:li:dataPlatform:s3,b2fd91.demo-data-bucket/order_entry/orders,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:data-quality on urn:li:dataset:(urn:li:dataPlatform:s3,b2fd91.demo-data-bucket/order_entry/orders,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:b2fd91.PII_Data on urn:li:dataset:(urn:li:dataPlatform:dbt,b2fd91.order_entry_db.order_entry.orders,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:incident on urn:li:dataset:(urn:li:dataPlatform:dbt,b2fd91.order_entry_db.order_entry.orders,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:data-quality on urn:li:dataset:(urn:li:dataPlatform:dbt,b2fd91.order_entry_db.order_entry.orders,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:b2fd91.PII_Data on urn:li:dataset:(urn:li:dataPlatform:dbt,b2fd91.ORDER_ENTRY_DB.analytics.order_history,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:incident on urn:li:dataset:(urn:li:dataPlatform:dbt,b2fd91.ORDER_ENTRY_DB.analytics.order_history,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:data-quality on urn:li:dataset:(urn:li:dataPlatform:dbt,b2fd91.ORDER_ENTRY_DB.analytics.order_history,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:b2fd91.PII_Data on urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.analytics.order_details,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:incident on urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.analytics.order_details,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:data-quality on urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.analytics.order_details,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:b2fd91.PII_Data on urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.analytics.order_details_replica,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:incident on urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.analytics.order_details_replica,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:data-quality on urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.analytics.order_details_replica,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:b2fd91.PII_Data on urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.analytics.order_history,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:incident on urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.analytics.order_history,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:data-quality on urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.analytics.order_history,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:b2fd91.PII_Data on urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.order_entry.orders,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:b2fd91.PII_Data on urn:li:dataset:(urn:li:dataPlatform:s3,b2fd91.demo-data-bucket/order_entry/orders,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:b2fd91.PII_Data on urn:li:dataset:(urn:li:dataPlatform:dbt,b2fd91.order_entry_db.order_entry.orders,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:b2fd91.PII_Data on urn:li:dataset:(urn:li:dataPlatform:dbt,b2fd91.ORDER_ENTRY_DB.analytics.order_history,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:b2fd91.PII_Data on urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.analytics.order_details,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:b2fd91.PII_Data on urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.analytics.order_details_replica,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:b2fd91.PII_Data on urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.analytics.order_history,PROD)"
+          ],
+          [
+            true,
+            "owner urn:li:corpuser:b2fd91.EMP006 on urn:li:dataset:(urn:li:dataPlatform:s3,b2fd91.demo-data-bucket/order_entry/orders,PROD)"
+          ],
+          [
+            true,
+            "owner urn:li:corpuser:b2fd91.EMP006 on urn:li:dataset:(urn:li:dataPlatform:dbt,b2fd91.ORDER_ENTRY_DB.analytics.order_history,PROD)"
+          ],
+          [
+            true,
+            "owner urn:li:corpuser:b2fd91.EMP006 on urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.analytics.order_details,PROD)"
+          ],
+          [
+            true,
+            "owner urn:li:corpuser:b2fd91.EMP006 on urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.analytics.order_details_replica,PROD)"
+          ],
+          [
+            true,
+            "owner urn:li:corpuser:b2fd91.EMP006 on urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.analytics.order_history,PROD)"
+          ],
+          [
+            true,
+            "owner urn:li:corpuser:b2fd91.EMP006 on urn:li:dashboard:(looker,b2fd91.dashboards.53)"
+          ],
+          [
+            true,
+            "owner urn:li:corpGroup:b2fd91.ORG_DATA_PLATFORM on urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.analytics.order_details,PROD)"
+          ],
+          [
+            true,
+            "owner urn:li:corpGroup:b2fd91.ORG_DATA_PLATFORM on urn:li:dashboard:(looker,b2fd91.dashboards.53)"
+          ],
+          [
+            true,
+            "postmortem urn:li:document:shared-1e98b917-3726-4f3f-bc2c-b970cd40e4d9 cites the resolved asset"
+          ],
+          [
+            true,
+            "incident banner on urn:li:dataset:(urn:li:dataPlatform:postgres,b2fd91.order_entry_db.order_entry.orders,PROD)"
+          ],
+          [
+            true,
+            "incident banner on urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.order_entry.orders,PROD)"
+          ],
+          [
+            true,
+            "incident banner on urn:li:dataset:(urn:li:dataPlatform:s3,b2fd91.demo-data-bucket/order_entry/orders,PROD)"
+          ],
+          [
+            true,
+            "incident banner on urn:li:dataset:(urn:li:dataPlatform:dbt,b2fd91.order_entry_db.order_entry.orders,PROD)"
+          ],
+          [
+            true,
+            "incident banner on urn:li:dataset:(urn:li:dataPlatform:dbt,b2fd91.ORDER_ENTRY_DB.analytics.order_details,PROD)"
+          ],
+          [
+            true,
+            "incident banner on urn:li:dataset:(urn:li:dataPlatform:dbt,b2fd91.ORDER_ENTRY_DB.analytics.order_history,PROD)"
+          ],
+          [
+            true,
+            "incident banner on urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.analytics.order_details,PROD)"
+          ],
+          [
+            true,
+            "incident banner on urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.analytics.order_details_replica,PROD)"
+          ],
+          [
+            true,
+            "incident banner on urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.analytics.order_history,PROD)"
+          ]
+        ],
+        "ranked_causes": [
+          "data_source_issue",
+          "query_change",
+          "schema_drift_upstream",
+          "upstream_incident",
+          "historical_precedent"
+        ],
+        "tool_counts": {
+          "search": 6,
+          "search_documents": 3,
+          "get_entities": 9,
+          "grep_documents": 7,
+          "get_lineage": 4,
+          "add_tags": 2,
+          "add_owners": 2,
+          "save_document": 1,
+          "update_description": 9
+        }
+      },
+      {
+        "case": "03-orphaned-asset",
+        "status": "done",
+        "asset": "urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.analytics.order_history,PROD)",
+        "expected_asset": "urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.analytics.order_history,PROD)",
+        "asset_match": true,
+        "read_calls": 32,
+        "write_calls": 4,
+        "metadata_writes": 3,
+        "tool_errors": 0,
+        "turns": 14,
+        "elapsed_seconds": 134.2,
+        "impacted": 0,
+        "owners_to_notify": 3,
+        "prior_postmortems_retrieved": [
+          "urn:li:document:shared-f36d3cec-84a4-4c2f-9501-433a3fd63a1a",
+          "urn:li:document:shared-25ed5779-b41c-4e15-b3ef-d272e73dd29f",
+          "urn:li:document:shared-694b6487-bdad-4720-8d6c-01a838e20a73"
+        ],
+        "recalled_cold": null,
+        "postmortem": "urn:li:document:shared-3f4df9c6-d5c4-4e0e-ad73-d8ad267276e0",
+        "verified": "7/7",
+        "top_cause": "historical_precedent",
+        "top_finding": "The dbt job building order_history failed silently, plausibly after a warehouse credential rotation/auth failure, matching the prior 2026-04-18 freshness incident on the same asset.",
+        "expected_owner_assigned": true,
+        "usage_totals": {
+          "requests": 14,
+          "input_with_cache": 1551173,
+          "output": 25813,
+          "reasoning": 15411
+        },
+        "verification": [
+          [
+            true,
+            "postmortem urn:li:document:shared-3f4df9c6-d5c4-4e0e-ad73-d8ad267276e0 cites the resolved asset"
+          ],
+          [
+            true,
+            "incident banner on urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.analytics.order_history,PROD)"
+          ],
+          [
+            true,
+            "incident banner on urn:li:dataset:(urn:li:dataPlatform:dbt,b2fd91.ORDER_ENTRY_DB.analytics.order_history,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:incident on urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.analytics.order_history,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:data-quality on urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.analytics.order_history,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:incident on urn:li:dataset:(urn:li:dataPlatform:dbt,b2fd91.ORDER_ENTRY_DB.analytics.order_history,PROD)"
+          ],
+          [
+            true,
+            "tag urn:li:tag:data-quality on urn:li:dataset:(urn:li:dataPlatform:dbt,b2fd91.ORDER_ENTRY_DB.analytics.order_history,PROD)"
+          ]
+        ],
+        "ranked_causes": [
+          "historical_precedent",
+          "upstream_incident",
+          "query_change",
+          "data_source_issue"
+        ],
+        "tool_counts": {
+          "search": 9,
+          "search_documents": 3,
+          "get_entities": 3,
+          "get_lineage": 9,
+          "grep_documents": 6,
+          "get_dataset_queries": 2,
+          "save_document": 1,
+          "update_description": 2,
+          "add_tags": 1
+        }
+      }
+    ]
+  }
+}
